@@ -45,8 +45,9 @@ scope) that override anything in the workflow that contradicts them.
 
 ## Context Management
 
-Read `references/context-hygiene.md` at the start of every phase and keep
-it active. Tracking files are the record; the conversation is the signal.
+Read `references/context-hygiene.md` before Phase 0, and again after a
+resume or a compaction. Its rules hold for the whole session. Tracking
+files are the record; the conversation is the signal.
 
 ## Persona Overview
 
@@ -408,7 +409,7 @@ Detailed material lives in `references/`. Load on demand:
 
 | When you need... | Read |
 |---|---|
-| Context hygiene rules (per-phase) | `references/context-hygiene.md` |
+| Context hygiene rules (whole session) | `references/context-hygiene.md` |
 | Core principles, scope, gate rules | `references/philosophy.md` |
 | VEF capability probes (headers + behavior) | `references/capabilities.md` |
 | Phase 4 critic agent checklist | `references/cto-checklist.md` |

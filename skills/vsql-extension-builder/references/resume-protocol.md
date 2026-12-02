@@ -5,7 +5,8 @@ auto-compaction or a session crash mid-task. Do NOT apply this protocol
 on fresh invocations. Always resume from the last completed gate — do
 not restart from Phase 0.
 
-1. Re-read `SKILL.md` in full and `references/philosophy.md`.
+1. Re-read `SKILL.md` in full, `references/philosophy.md`, and
+   `references/context-hygiene.md`.
 2. Check whether an extension directory exists in the current working
    directory. If no extension directory and no `.claude/tracking/` files
    can be found, there is nothing to resume — fall back to the Fresh
