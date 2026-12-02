@@ -6,7 +6,6 @@
   "author": {
     "name": "VillageSQL"
   },
-  "icon": "./assets/icon.png",
   "documentationUrl": "https://villagesql.com/agent-skills",
   "privacyPolicyUrl": "https://villagesql.com/privacy",
   "mcpServers": {
