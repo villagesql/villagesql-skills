@@ -192,9 +192,6 @@ and 2.
    - Run `{sdk_dir}/bin/villagesql_config --version` and compare to the
      Phase 0 session version. If they differ, pause and ask the user to
      fix `build_dir` or rebuild the server.
-   - For `-dev` builds, also compare any header mtime under
-     `{sdk_dir}/include/` or `{sdk_dir}/include-dev/` against `mysqld`.
-     If `mysqld` is newer, the SDK is stale.
    - Skip any directory named `abi/` when listing or reading headers.
      If you find yourself reading a path containing `/abi/`, stop — you
      are in the wrong layer. Use only `vsql.h` and the `vsql/` subdir.
@@ -384,10 +381,10 @@ server-side tracking issues happens in Phase 6.
      from the template repo rather than writing a new one from scratch.
 
 **Gate:** Paste a verbatim 3–5 line excerpt from the actual header file
-that defines the result type constants (e.g. the enum or `#define` block
-in the input/output struct header). The gate fails if no excerpt is
-shown — listing constant names without source text is not acceptable
-evidence. Hand off to Team Lead (Phase 3).
+that defines the parameter and return type names (e.g. the `STRING`,
+`INT`, and `REAL` constants in `vsql/func_builder.h`). The gate fails if
+no excerpt is shown — listing constant names without source text is not
+acceptable evidence. Hand off to Team Lead (Phase 3).
 
 ### Phases 3 to 6 and the retrospective
 
