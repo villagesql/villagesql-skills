@@ -161,12 +161,10 @@ Re-run it from an interactive shell, or run non-interactively with:
 ```
 
 So always set both `VSQL_CODEBASE` and `INSTALL_METHOD` yourself. Setting only
-`INSTALL_METHOD` still aborts, at the codebase prompt:
-
-```bash
-curl -fsSL https://install.villagesql.com | \
-  VSQL_CODEBASE=mysql-8.4 INSTALL_METHOD=prebuilt bash
-```
+`INSTALL_METHOD` still aborts, at the codebase prompt. Fetch
+https://villagesql.com/llms.txt and run the command on its "Install (AI
+agents, CI, Dockerfiles)" line, under "Installation". Use
+`VSQL_CODEBASE=mysql-8.4` unless told otherwise.
 
 `prebuilt` downloads a binary release, `source` builds from source, `docker`
 delegates to the Docker path. Use `prebuilt` unless told otherwise.

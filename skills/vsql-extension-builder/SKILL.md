@@ -137,8 +137,8 @@ Gather through plain-text conversational questions (no UI selectors):
 
    If no VillageSQL server is installed or running, run the
    `vsql-install-server` skill, then continue from this step. If that skill
-   is not installed, give the user the install command
-   `curl -fsSL https://install.villagesql.com | bash` and stop.
+   is not installed, point the user to the install steps at
+   https://villagesql.com/docs/en/quickstart and stop.
 
    Once connected, run:
    ```sql
