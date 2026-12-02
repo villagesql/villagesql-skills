@@ -1,10 +1,14 @@
 {
   "name": "villagesql",
   "displayName": "VillageSQL Skills",
-  "description": "Skills for VillageSQL (MySQL with extensions): build extensions end-to-end (including porting PostgreSQL extensions to MySQL) and install VillageSQL Server.",
+  "version": "1.0.0",
+  "description": "Skills for VillageSQL, the drop-in MySQL replacement with extensions: install and verify a server, answer questions from the official docs through the VillageSQL docs MCP server, and build extensions in C++ or Rust, including ports of PostgreSQL extensions.",
   "author": {
     "name": "VillageSQL"
   },
+  "icon": "./assets/icon.png",
+  "documentationUrl": "https://villagesql.com/agent-skills",
+  "privacyPolicyUrl": "https://villagesql.com/privacy",
   "mcpServers": {
     "villagesql-docs": {
       "type": "http",
