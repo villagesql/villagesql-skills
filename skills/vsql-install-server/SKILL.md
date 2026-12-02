@@ -141,10 +141,10 @@ installer does not install them:
 apt-get update && apt-get install -y curl ca-certificates libaio1t64 libnuma1
 ```
 
-`curl` and `ca-certificates` are needed to fetch the script at all — without
-them the command below fails with `curl: command not found`. `libaio1t64` and
-`libnuma1` are needed by the prebuilt `mysqld` binary. A normal desktop
-usually has all four; a bare `ubuntu:24.04` has none of them.
+`curl` and `ca-certificates` are needed to download the installer and the
+server. `libaio1t64` and `libnuma1` are needed by the prebuilt `mysqld`
+binary. A normal desktop usually has all four; a bare `ubuntu:24.04` has none
+of them.
 
 The published one-liner is **interactive** and aborts under any
 non-interactive shell — which includes every agent, CI job, and
@@ -161,10 +161,15 @@ Re-run it from an interactive shell, or run non-interactively with:
 ```
 
 So always set both `VSQL_CODEBASE` and `INSTALL_METHOD` yourself. Setting only
-`INSTALL_METHOD` still aborts, at the codebase prompt. Fetch
-https://villagesql.com/llms.txt and run the command on its "Install (AI
-agents, CI, Dockerfiles)" line, under "Installation". Use
-`VSQL_CODEBASE=mysql-8.4` unless told otherwise.
+`INSTALL_METHOD` still aborts, at the codebase prompt. Download the installer
+to a file, then run that file:
+
+```bash
+curl -fsSL https://install.villagesql.com -o /tmp/vsql-install.sh
+VSQL_CODEBASE=mysql-8.4 INSTALL_METHOD=prebuilt bash /tmp/vsql-install.sh
+```
+
+Use `VSQL_CODEBASE=mysql-8.4` unless told otherwise.
 
 `prebuilt` downloads a binary release, `source` builds from source, `docker`
 delegates to the Docker path. Use `prebuilt` unless told otherwise.
