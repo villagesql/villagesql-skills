@@ -1,7 +1,7 @@
 {
   "name": "villagesql",
   "displayName": "VillageSQL Skills",
-  "description": "Skills for VillageSQL (MySQL with extensions): build extensions end-to-end (including porting PostgreSQL extensions to MySQL) and install VillageSQL Server.",
+  "description": "Skills for VillageSQL, the drop-in MySQL replacement with extensions: install and verify a server, answer questions from the official docs, and build extensions in C++ or Rust, including ports of PostgreSQL extensions.",
   "author": {
     "name": "VillageSQL"
   },

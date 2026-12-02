@@ -2,7 +2,7 @@
   "$schema": "https://antigravity.google/schemas/v1/plugin.json",
   "name": "villagesql",
   "displayName": "VillageSQL Skills",
-  "description": "Skills for VillageSQL development — install and verify a server, and build VEF extensions end-to-end through a 7-phase workflow.",
+  "description": "VillageSQL is a drop-in replacement for MySQL that adds extensions. These skills install and verify a VillageSQL server, answer questions from the official docs through the VillageSQL docs MCP server, and build extensions in C++ or Rust, including ports of PostgreSQL extensions.",
   "version": "1.0.0",
   "logo": "assets/icon.png",
   "author": {
