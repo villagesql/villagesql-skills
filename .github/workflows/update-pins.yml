@@ -1,0 +1,56 @@
+name: Update pins
+
+# Each day, moves the versions and commits that the skills pin to the newest
+# published ones, and opens a pull request for a person to review. It never
+# merges. See .github/scripts/update-pins.sh for what it changes.
+on:
+  schedule:
+    - cron: "17 9 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency: update-pins
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+
+      - name: Move the pins
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: bash .github/scripts/update-pins.sh > "$RUNNER_TEMP/changes.md"
+
+      - name: Open or update the pull request
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if git diff --quiet && [ -z "$(git status --porcelain)" ]; then
+            echo "Every pin is current."
+            exit 0
+          fi
+          branch=bot/update-pins
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -C "$branch"
+          git add -A skills
+          { echo "skill: update pinned versions"; echo; cat "$RUNNER_TEMP/changes.md"; } > "$RUNNER_TEMP/message.txt"
+          git commit -q -F "$RUNNER_TEMP/message.txt"
+          git push --force origin "$branch"
+          {
+            echo "Moves these pins to the newest published versions:"
+            echo
+            cat "$RUNNER_TEMP/changes.md"
+            echo
+            echo "Before merging, run the changed skills once. Comment \`recheck\` to run the CLA check."
+          } > "$RUNNER_TEMP/body.md"
+          if [ "$(gh pr list --head "$branch" --state open --json number -q length)" = 0 ]; then
+            gh pr create --base main --head "$branch" \
+              --title "skill: update pinned versions" --body-file "$RUNNER_TEMP/body.md"
+          else
+            gh pr edit "$branch" --body-file "$RUNNER_TEMP/body.md"
+          fi

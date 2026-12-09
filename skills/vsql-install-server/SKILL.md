@@ -110,7 +110,7 @@ Confirm which server you reached before doing anything else:
 "$VSQL_CLIENT" -u root --socket="$VSQL_SOCKET" -e "SELECT VERSION();"
 ```
 
-A VillageSQL server reports a version like `8.4.11-villagesql-0.0.7`. If the
+A VillageSQL server reports a version like `8.4.11-villagesql-0.0.8`. If the
 version has no `villagesql` in it, you have reached a stock MySQL and should
 stop it or pick a different port before continuing.
 
