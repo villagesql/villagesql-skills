@@ -1,0 +1,6 @@
+# Members of these GitHub teams may apply /lgtm (reviewers) and /approve (approvers).
+# A team is written '@<org>/<team-slug>'.
+reviewers:
+  - '@villagesql/villagesql-server-reviewers'
+approvers:
+  - '@villagesql/villagesql-approvers'
