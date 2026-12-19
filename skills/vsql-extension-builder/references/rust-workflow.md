@@ -80,8 +80,6 @@ to run with `vsql_allow_preview_extensions=ON`.
 **Not yet available in the Rust SDK** (confirm against the crate source
 before treating as current):
 - Variable-length column storage (Column Storage ABI)
-- `bind_and_check_types`, which a function needs to declare the type
-  parameters of a parameterized custom-type result
 
 If the user's request requires any unavailable capability, present the
 gap explicitly before Phase 2. Do not proceed with a workaround that
