@@ -101,7 +101,7 @@ template does not reach the user unreviewed:
 
 ```bash
 cargo generate --git https://github.com/villagesql/vsql-extension-template-rust \
-  --revision f6c5f6c0cef178ebac446e4edbfc1329399a3839 --name vsql_<name>
+  --revision 1dae386d727041b2b71dc662fc86675d97ee70a1 --name vsql_<name>
 ```
 
 If cargo-generate is unavailable, scaffold manually:
