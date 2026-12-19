@@ -271,18 +271,18 @@ server-side tracking issues happens in Phase 6.
    This creates the GitHub repo with a "Generated from" link to the
    template and clones it locally in one step. If `gh repo create` fails,
    stop and report — do not scaffold manually. Then check that the copy is
-   the reviewed template, commit `5dabc5ba4cc7390d8d89cdaefebeb864bffafa9e`:
+   the reviewed template, commit `c49e40036521e5eb50badc2be968976b6fa1ef5b`:
    ```bash
    git -C <extension_name> rev-parse 'HEAD^{tree}'
    ```
-   It must print `426e13538411f865f3373b838c69ca44b2408213`. If it prints
+   It must print `1bc065e42f60f7d1ca775057170d3db40050c294`. If it prints
    anything else, the template has changed since this skill was reviewed:
    stop, tell the user, and do not run any file from the copy.
 
    For **local only**, copy the template at that commit:
    ```bash
    git clone https://github.com/villagesql/vsql-extension-template.git <extension_name>
-   git -C <extension_name> checkout --detach 5dabc5ba4cc7390d8d89cdaefebeb864bffafa9e
+   git -C <extension_name> checkout --detach c49e40036521e5eb50badc2be968976b6fa1ef5b
    ```
    If the checkout fails, stop and tell the user. Then remove the `.git`
    directory and run `git init` so the user starts
